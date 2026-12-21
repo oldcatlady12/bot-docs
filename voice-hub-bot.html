@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tv Kitty Voice Hub - Documentation</title>
+    <style>
+        :root {
+            --bg-primary: #0f1419;
+            --bg-secondary: #1a1f2e;
+            --bg-card: #1e2433;
+            --text-primary: #e7e9ea;
+            --text-secondary: #8b98a5;
+            --accent-blue: #1d9bf0;
+            --accent-green: #00ba7c;
+            --accent-gold: #f5b301;
+            --accent-orange: #ff7a00;
+            --border-color: #2f3542;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        header { background: var(--bg-secondary); border-bottom: 1px solid var(--border-color); padding: 20px 0; position: sticky; top: 0; z-index: 100; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .back-link { color: var(--accent-blue); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .bot-icon { width: 48px; height: 48px; background: linear-gradient(135deg, #f5b301, #ff7a00); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        main { padding: 40px 0; }
+        .content-section { margin-bottom: 48px; }
+        .content-section h2 { font-size: 1.75rem; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); }
+        .content-section h3 { font-size: 1.25rem; margin: 24px 0 12px; color: var(--accent-gold); }
+        .content-section p { color: var(--text-secondary); margin-bottom: 16px; }
+        .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+        .card h4 { margin-bottom: 8px; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .feature-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px; }
+        .feature-icon { font-size: 24px; margin-bottom: 8px; }
+        .feature-item h4 { margin-bottom: 4px; }
+        .feature-item p { color: var(--text-secondary); font-size: 0.9rem; margin: 0; }
+        .command-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+        .command-table th, .command-table td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border-color); }
+        .command-table th { background: var(--bg-secondary); color: var(--text-secondary); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; }
+        .command-name { font-family: 'Consolas', monospace; background: var(--bg-secondary); padding: 4px 8px; border-radius: 4px; color: var(--accent-gold); }
+        .tag { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; margin-right: 6px; }
+        .tag.admin { background: rgba(255, 122, 0, 0.2); color: var(--accent-orange); }
+        ul { margin-left: 24px; margin-bottom: 16px; color: var(--text-secondary); }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="back-link"><span>&larr;</span> Back to All Bots</a>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="bot-icon">&#128266;</div>
+                    <h1>Tv Kitty Voice Hub</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <section class="content-section">
+                <h2>Overview</h2>
+                <p>The Voice Hub is a separate bot from Tv Kitty, with its own Discord application. It links one voice channel in each of several Discord servers into one shared voice call. Whoever talks in one linked channel is heard live in every other linked channel, and hears them back. That lets friends in different servers talk together without moving servers.</p>
+
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">&#128279;</div>
+                        <h4>One Call Across Servers</h4>
+                        <p>Each linked channel gets one seat in a shared call. Everyone hears everyone else, and nobody hears themselves.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">&#128274;</div>
+                        <h4>Owner-Only Linking</h4>
+                        <p>Only the Tv Kitty owner can link or unlink a channel. The bot is private, so a server gets it only when the owner adds it and the server's admins approve.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">&#128226;</div>
+                        <h4>Every Channel Is Told</h4>
+                        <p>Linking posts a notice in the channel's own chat. The notice comes back if the bot has been away for 12 hours.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">&#128683;</div>
+                        <h4>Nothing Is Recorded</h4>
+                        <p>Sound is passed along live and never stored. The bot's log keeps only counts and channel names.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">&#128682;</div>
+                        <h4>Only While People Are There</h4>
+                        <p>The bot joins a linked channel when someone is in it, and leaves 30 seconds after the last person goes.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">&#128737;</div>
+                        <h4>Moderators Stay in Charge</h4>
+                        <p>If a moderator disconnects or moves the bot, it leaves and stays out until the channel has emptied. It never relays a channel that isn't linked.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Commands</h2>
+                <h3>Hub Commands <span class="tag admin">Owner Only</span></h3>
+                <table class="command-table">
+                    <thead><tr><th>Command</th><th>Description</th></tr></thead>
+                    <tbody>
+                        <tr><td><span class="command-name">/hub link channel:&lt;voice channel&gt;</span></td><td>Link one of this server's voice channels to the shared call (one channel per server). The bot checks it can see, join, talk in and post in the channel, then posts the notice.</td></tr>
+                        <tr><td><span class="command-name">/hub unlink</span></td><td>Take this server's channel out of the shared call. The bot leaves and says so in the channel's chat.</td></tr>
+                        <tr><td><span class="command-name">/hub status</span></td><td>Every linked channel: how many people are in it and whether the bot is in the call. Only you can see the reply.</td></tr>
+                    </tbody>
+                </table>
+                <p>The command is hidden from members without the Manage Server permission. Anyone else who tries it is told that only the owner can change the hub.</p>
+            </section>
+
+            <section class="content-section">
+                <h2>How It Works</h2>
+                <ul>
+                    <li>The bot joins the linked voice channel with Discord's own end-to-end voice encryption (DAVE).</li>
+                    <li>It mixes everyone talking in the channel into one stream and sends it to the shared call. It mixes everyone else in the call into one stream and plays it in the channel.</li>
+                    <li>A short voice gate stops the bot from showing as speaking while the call is silent.</li>
+                    <li>Other bots in a channel are not relayed.</li>
+                    <li>If Discord's encryption leaves the bot unable to hear for 20 seconds while someone is talking, it rejoins the channel by itself.</li>
+                </ul>
+                <h3>Required Bot Permissions</h3>
+                <ul>
+                    <li>View Channel, Connect, Speak, Use Voice Activity</li>
+                    <li>Send Messages and Embed Links (for the notice and the status reply)</li>
+                    <li>No privileged gateway intents</li>
+                </ul>
+            </section>
+
+            <section class="content-section">
+                <h2>Command Summary</h2>
+                <div class="card">
+                    <h4>Total Commands: 3</h4>
+                    <p><strong>Owner Commands:</strong> 3 (/hub link, /hub unlink, /hub status)</p>
+                    <p><strong>Automated:</strong> joins and leaves linked channels as people come and go, posts the notice, and rejoins if it stops hearing</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</body>
+</html>
